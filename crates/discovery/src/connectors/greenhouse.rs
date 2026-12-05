@@ -2,8 +2,8 @@
 //! Returns every open job in one response (no pagination). `content` is entity-escaped HTML.
 
 use crate::{html::html_to_text, infer_employment, infer_remote, parse_dt, s, BoardRef, Endpoints, FetchResult, FetchStats, HttpClient};
-use jobpilot_core::job::{AtsKind, NormalizedJob};
-use jobpilot_core::{Error, Result};
+use olaf_core::job::{AtsKind, NormalizedJob};
+use olaf_core::{Error, Result};
 use serde_json::Value;
 
 pub async fn fetch(http: &HttpClient, ep: &Endpoints, board: &BoardRef) -> Result<FetchResult> {

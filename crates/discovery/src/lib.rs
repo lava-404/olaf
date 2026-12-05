@@ -4,7 +4,7 @@
 //! IMPORTANT: connector response parsing is written against each vendor's *documented* public
 //! schema. It has been exercised against hand-authored fixtures only (see tests/ and docs/TESTING.md);
 //! it has NOT been verified against live responses from this repository's build environment.
-//! Run `cargo test -p jobpilot-discovery --test live -- --ignored` to verify on a networked machine.
+//! Run `cargo test -p olaf-discovery --test live -- --ignored` to verify on a networked machine.
 
 pub mod connectors;
 pub mod curated;
@@ -13,8 +13,8 @@ pub mod html;
 pub mod http;
 
 use chrono::{DateTime, TimeZone, Utc};
-use jobpilot_core::job::{AtsKind, EmploymentType, NormalizedJob, RemoteType};
-use jobpilot_core::{Error, Result};
+use olaf_core::job::{AtsKind, EmploymentType, NormalizedJob, RemoteType};
+use olaf_core::{Error, Result};
 use serde_json::Value;
 
 pub use http::HttpClient;

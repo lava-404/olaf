@@ -1,5 +1,5 @@
 use futures_util::future::BoxFuture;
-use jobpilot_core::Result;
+use olaf_core::Result;
 
 #[derive(Debug, Clone)]
 pub struct CompletionRequest {

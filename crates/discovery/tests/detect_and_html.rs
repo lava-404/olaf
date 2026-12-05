@@ -1,7 +1,7 @@
-use jobpilot_core::job::AtsKind;
-use jobpilot_discovery::detect::*;
-use jobpilot_discovery::html::html_to_text;
-use jobpilot_discovery::http::guard_public_url;
+use olaf_core::job::AtsKind;
+use olaf_discovery::detect::*;
+use olaf_discovery::html::html_to_text;
+use olaf_discovery::http::guard_public_url;
 
 #[test]
 fn detects_from_urls() {

@@ -4,7 +4,7 @@
 //! Boards that fail are recorded with `last_error` and surfaced in the UI; dead tokens can be
 //! pruned with `scripts/verify-curated.sh` on a networked machine.
 
-use jobpilot_core::job::AtsKind;
+use olaf_core::job::AtsKind;
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Deserialize)]

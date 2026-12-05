@@ -1,11 +1,11 @@
 [package]
-name = "jobpilot-docs"
+name = "olaf-docs"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [dependencies]
-jobpilot-core = { path = "../core" }
+olaf-core = { path = "../core" }
 zip = { version = "2", default-features = false, features = ["deflate"] }
 quick-xml = "0.36"
 pdf-extract = "0.7"

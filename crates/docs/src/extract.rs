@@ -1,4 +1,4 @@
-use jobpilot_core::{Error, Result};
+use olaf_core::{Error, Result};
 use quick_xml::events::Event;
 use quick_xml::Reader;
 use sha2::{Digest, Sha256};

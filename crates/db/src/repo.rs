@@ -2,10 +2,10 @@
 
 use crate::db_err;
 use chrono::{DateTime, Utc};
-use jobpilot_core::job::NormalizedJob;
-use jobpilot_core::profile::Profile;
-use jobpilot_core::status::{ApplicationStatus, ApprovalKind, ApprovalStatus};
-use jobpilot_core::{Error, Result};
+use olaf_core::job::NormalizedJob;
+use olaf_core::profile::Profile;
+use olaf_core::status::{ApplicationStatus, ApprovalKind, ApprovalStatus};
+use olaf_core::{Error, Result};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sqlx::{postgres::PgRow, PgPool, QueryBuilder, Row};

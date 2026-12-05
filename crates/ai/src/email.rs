@@ -7,9 +7,9 @@ use crate::backend::{CompletionRequest, InferenceBackend};
 use crate::dna::{preset_style_brief, WritingProfile};
 use crate::grounding::check_claims;
 use crate::injection::{fence_untrusted, injection_signals, UNTRUSTED_NOTICE};
-use jobpilot_core::profile::Profile;
-use jobpilot_core::{Error, Result};
-use jobpilot_ranking::skills;
+use olaf_core::profile::Profile;
+use olaf_core::{Error, Result};
+use olaf_ranking::skills;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 

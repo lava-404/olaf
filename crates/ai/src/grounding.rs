@@ -1,8 +1,8 @@
 //! Grounding checks: every rewritten claim must be derivable from the user's verified profile.
 //! These are conservative, deterministic checks (numbers, technologies, proper nouns, URLs/emails, length).
 
-use jobpilot_core::profile::Profile;
-use jobpilot_ranking::skills;
+use olaf_core::profile::Profile;
+use olaf_ranking::skills;
 use once_cell::sync::Lazy;
 use regex::Regex;
 use std::collections::BTreeSet;

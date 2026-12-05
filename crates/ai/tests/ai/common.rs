@@ -1,8 +1,8 @@
 #![allow(dead_code)]
 use futures_util::future::BoxFuture;
-use jobpilot_ai::backend::{CompletionRequest, InferenceBackend};
-use jobpilot_core::profile::*;
-use jobpilot_core::{Error, Result};
+use olaf_ai::backend::{CompletionRequest, InferenceBackend};
+use olaf_core::profile::*;
+use olaf_core::{Error, Result};
 use std::sync::Mutex;
 
 /// Scripted backend: returns queued responses and records every prompt it receives.

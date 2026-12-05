@@ -4,9 +4,9 @@
 pub mod skills;
 
 use chrono::{DateTime, Utc};
-use jobpilot_core::job::{EmploymentType, RemoteType};
-use jobpilot_core::prefs::SearchPrefs;
-use jobpilot_core::profile::Profile;
+use olaf_core::job::{EmploymentType, RemoteType};
+use olaf_core::prefs::SearchPrefs;
+use olaf_core::profile::Profile;
 use once_cell::sync::Lazy;
 use regex::Regex;
 use serde::{Deserialize, Serialize};

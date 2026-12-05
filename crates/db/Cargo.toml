@@ -1,11 +1,11 @@
 [package]
-name = "jobpilot-db"
+name = "olaf-db"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [dependencies]
-jobpilot-core = { path = "../core" }
+olaf-core = { path = "../core" }
 anyhow.workspace = true
 thiserror.workspace = true
 tokio.workspace = true

@@ -6,7 +6,7 @@ pub mod repo;
 pub use managed::{AppPaths, ManagedPostgres, DB_NAME, PG_MAJOR};
 pub use sqlx::PgPool;
 
-use jobpilot_core::{Error, Result};
+use olaf_core::{Error, Result};
 
 pub static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 

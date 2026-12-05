@@ -5,14 +5,14 @@
 use crate::backend::{CompletionRequest, InferenceBackend};
 use crate::grounding::{check_claims, check_rewrite, profile_corpus};
 use crate::injection::{fence_untrusted, injection_signals, UNTRUSTED_NOTICE};
-use jobpilot_core::profile::*;
-use jobpilot_core::{Error, Result};
-use jobpilot_ranking::skills;
+use olaf_core::profile::*;
+use olaf_core::{Error, Result};
+use olaf_ranking::skills;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::BTreeSet;
 
-pub use jobpilot_core::resume::*;
+pub use olaf_core::resume::*;
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 pub struct GroundingReport {

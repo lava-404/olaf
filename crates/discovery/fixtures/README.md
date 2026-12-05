@@ -9,4 +9,4 @@ To replace them with real recordings (recommended, on a networked machine):
 
 and run the live checks:
 
-    cargo test -p jobpilot-discovery --test live -- --ignored --nocapture
+    cargo test -p olaf-discovery --test live -- --ignored --nocapture

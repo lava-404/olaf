@@ -2,7 +2,7 @@
 //! Nothing here downloads or loads anything unless a function is explicitly called by user action.
 
 use futures_util::StreamExt;
-use jobpilot_core::{Error, Result};
+use olaf_core::{Error, Result};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::io::Write;
@@ -181,7 +181,7 @@ pub async fn download(url: &str, models_dir: &Path, filename: &str, sha256: Opti
     let dest = models_dir.join(filename);
     let part = models_dir.join(format!("{filename}.part"));
     let existing = std::fs::metadata(&part).map(|m| m.len()).unwrap_or(0);
-    let client = reqwest::Client::builder().user_agent("JobPilot").connect_timeout(std::time::Duration::from_secs(15)).build().map_err(|e| Error::Network(e.to_string()))?;
+    let client = reqwest::Client::builder().user_agent("olaf").connect_timeout(std::time::Duration::from_secs(15)).build().map_err(|e| Error::Network(e.to_string()))?;
     let mut req = client.get(url);
     if existing > 0 { req = req.header("Range", format!("bytes={existing}-")); }
     let resp = req.send().await.map_err(|e| Error::Network(e.without_url().to_string()))?;

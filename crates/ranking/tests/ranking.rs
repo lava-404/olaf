@@ -1,8 +1,8 @@
 use chrono::{Duration, Utc};
-use jobpilot_core::job::*;
-use jobpilot_core::prefs::SearchPrefs;
-use jobpilot_core::profile::*;
-use jobpilot_ranking::*;
+use olaf_core::job::*;
+use olaf_core::prefs::SearchPrefs;
+use olaf_core::profile::*;
+use olaf_ranking::*;
 
 fn jv<'a>(title: &'a str, desc: &'a str) -> JobView<'a> {
     JobView { title, company_name: "Acme", description_text: desc, location: Some("Remote - India"), remote_type: RemoteType::Remote, employment_type: EmploymentType::FullTime, published_at: Some(Utc::now() - Duration::days(2)), discovered_at: Utc::now() }
@@ -76,7 +76,7 @@ fn recency_uses_publication_date_and_discounts_discovery_only() {
 
 #[test]
 fn skill_extraction_handles_ambiguity() {
-    use jobpilot_ranking::skills::extract;
+    use olaf_ranking::skills::extract;
     let s = extract("Experience with C++, C#, Node.js, Next.js and React Native. Go is a plus; we use Go and Rust.");
     for k in ["c++", "c#", "node.js", "next.js", "react native", "rust", "go"] { assert!(s.contains(k), "missing {k}: {s:?}"); }
     assert!(!extract("JavaScript developer").contains("java"), "java must not match javascript");

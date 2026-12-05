@@ -1,23 +1,23 @@
 //! INTEGRATION TESTS against a real, app-managed PostgreSQL 16 (downloaded on first run).
-//! Run: cargo test -p jobpilot-db -- --test-threads=1 --nocapture
-//! Binaries are cached in $JOBPILOT_TEST_PG_CACHE (default /tmp/jobpilot-pg-cache).
+//! Run: cargo test -p olaf-db -- --test-threads=1 --nocapture
+//! Binaries are cached in $OLAF_TEST_PG_CACHE (default /tmp/olaf-pg-cache).
 
 use chrono::Utc;
-use jobpilot_core::job::*;
-use jobpilot_core::profile::*;
-use jobpilot_core::secrets::{FileSecretStore, MemorySecretStore, SecretStore};
-use jobpilot_core::status::*;
-use jobpilot_core::Error;
-use jobpilot_db::{migrate, repo, AppPaths, ManagedPostgres};
+use olaf_core::job::*;
+use olaf_core::profile::*;
+use olaf_core::secrets::{FileSecretStore, MemorySecretStore, SecretStore};
+use olaf_core::status::*;
+use olaf_core::Error;
+use olaf_db::{migrate, repo, AppPaths, ManagedPostgres};
 use std::path::PathBuf;
 use std::sync::Arc;
 
 fn cache() -> PathBuf {
-    PathBuf::from(std::env::var("JOBPILOT_TEST_PG_CACHE").unwrap_or_else(|_| "/tmp/jobpilot-pg-cache".into()))
+    PathBuf::from(std::env::var("OLAF_TEST_PG_CACHE").unwrap_or_else(|_| "/tmp/olaf-pg-cache".into()))
 }
 
 fn paths(name: &str) -> AppPaths {
-    let root = std::env::temp_dir().join(format!("jobpilot-test-{name}-{}", uuid::Uuid::new_v4().simple()));
+    let root = std::env::temp_dir().join(format!("olaf-test-{name}-{}", uuid::Uuid::new_v4().simple()));
     let mut p = AppPaths::new(root);
     p.install_override = Some(cache());
     p

@@ -1,7 +1,7 @@
 //! Model management + download against a REAL local HTTP server (wiremock) with Range support.
-use jobpilot_ai::injection::*;
-use jobpilot_ai::models::*;
-use jobpilot_core::Error;
+use olaf_ai::injection::*;
+use olaf_ai::models::*;
+use olaf_core::Error;
 use std::sync::atomic::AtomicBool;
 use wiremock::matchers::{method, path};
 use wiremock::{Mock, MockServer, Request, Respond, ResponseTemplate};

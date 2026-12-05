@@ -1,0 +1,8 @@
+[package]
+name = "olaf-automation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+olaf-core = { path = "../core" }

@@ -2,8 +2,8 @@
 //! Paginated with skip/limit; returns a bare JSON array. `createdAt` is epoch milliseconds.
 
 use crate::{infer_employment, infer_remote, parse_dt, s, BoardRef, Endpoints, FetchResult, FetchStats, HttpClient};
-use jobpilot_core::job::{AtsKind, NormalizedJob};
-use jobpilot_core::{Error, Result};
+use olaf_core::job::{AtsKind, NormalizedJob};
+use olaf_core::{Error, Result};
 use serde_json::Value;
 
 const PAGE: usize = 100;

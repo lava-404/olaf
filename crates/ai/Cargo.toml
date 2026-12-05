@@ -1,5 +1,5 @@
 [package]
-name = "jobpilot-ai"
+name = "olaf-ai"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,8 +10,8 @@ default = []
 metal = ["llama-cpp-2/metal"]
 
 [dependencies]
-jobpilot-core = { path = "../core" }
-jobpilot-ranking = { path = "../ranking" }
+olaf-core = { path = "../core" }
+olaf-ranking = { path = "../ranking" }
 llama-cpp-2 = "0.1"
 tokio.workspace = true
 serde.workspace = true

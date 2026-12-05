@@ -2,9 +2,9 @@
 //! These verify parsing, normalization, pagination, retry and error handling — NOT that the
 //! vendor APIs still return this shape. See tests/live.rs for that.
 
-use jobpilot_core::job::*;
-use jobpilot_core::Error;
-use jobpilot_discovery::{fetch_board, BoardRef, Endpoints, HttpClient};
+use olaf_core::job::*;
+use olaf_core::Error;
+use olaf_discovery::{fetch_board, BoardRef, Endpoints, HttpClient};
 use serde_json::{json, Value};
 use wiremock::matchers::{method, path, query_param};
 use wiremock::{Mock, MockServer, ResponseTemplate};

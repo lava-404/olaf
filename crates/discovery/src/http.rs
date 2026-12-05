@@ -1,4 +1,4 @@
-use jobpilot_core::{Error, Result};
+use olaf_core::{Error, Result};
 use std::collections::HashMap;
 use std::net::IpAddr;
 use std::sync::Arc;
@@ -19,7 +19,7 @@ pub struct HttpClient {
 impl HttpClient {
     pub fn new() -> Result<Self> {
         let inner = reqwest::Client::builder()
-            .user_agent(concat!("JobPilot/", env!("CARGO_PKG_VERSION"), " (open-source local job agent)"))
+            .user_agent(concat!("olaf/", env!("CARGO_PKG_VERSION"), " (open-source local job agent)"))
             .timeout(Duration::from_secs(30))
             .connect_timeout(Duration::from_secs(10))
             .redirect(reqwest::redirect::Policy::limited(5))

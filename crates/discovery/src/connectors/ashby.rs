@@ -2,8 +2,8 @@
 //! Returns all listed jobs in one response.
 
 use crate::{infer_employment, infer_remote, parse_dt, s, BoardRef, Endpoints, FetchResult, FetchStats, HttpClient};
-use jobpilot_core::job::{AtsKind, NormalizedJob, RemoteType};
-use jobpilot_core::{Error, Result};
+use olaf_core::job::{AtsKind, NormalizedJob, RemoteType};
+use olaf_core::{Error, Result};
 use serde_json::Value;
 
 pub async fn fetch(http: &HttpClient, ep: &Endpoints, board: &BoardRef) -> Result<FetchResult> {

@@ -2,8 +2,8 @@
 //! loopback-only listener, random password held in the SecretStore, backup/restore,
 //! health checks and crash recovery.
 
-use jobpilot_core::secrets::SecretStore;
-use jobpilot_core::{Error, Result};
+use olaf_core::secrets::SecretStore;
+use olaf_core::{Error, Result};
 use postgresql_embedded::{PostgreSQL, Settings, VersionReq};
 use sqlx::postgres::{PgConnectOptions, PgPool, PgPoolOptions};
 use std::collections::HashMap;
@@ -15,7 +15,7 @@ use tracing::{info, warn};
 
 /// Pinned PostgreSQL major version. Changing it triggers the dump/restore upgrade path.
 pub const PG_MAJOR: u32 = 16;
-pub const DB_NAME: &str = "jobpilot";
+pub const DB_NAME: &str = "olaf";
 const SECRET_KEY: &str = "postgres.password";
 
 #[derive(Debug, Clone)]
@@ -193,10 +193,10 @@ impl ManagedPostgres {
         p.join(name)
     }
 
-    /// Custom-format dump to `backups/jobpilot-<timestamp>.dump`. Keeps newest `keep` files.
+    /// Custom-format dump to `backups/olaf-<timestamp>.dump`. Keeps newest `keep` files.
     pub async fn backup(&self, keep: usize) -> Result<PathBuf> {
         std::fs::create_dir_all(self.paths.backups())?;
-        let file = self.paths.backups().join(format!("jobpilot-{}.dump", chrono::Utc::now().format("%Y%m%dT%H%M%SZ")));
+        let file = self.paths.backups().join(format!("olaf-{}.dump", chrono::Utc::now().format("%Y%m%dT%H%M%SZ")));
         let out = tokio::process::Command::new(self.bin("pg_dump"))
             .args(["-Fc", "-h", "127.0.0.1", "-p", &self.port.to_string(), "-U", "postgres", "-d", DB_NAME, "-f"])
             .arg(&file)
@@ -270,7 +270,7 @@ async fn connect_pool(port: u16, password: &str, db: &str) -> Result<PgPool> {
         .username("postgres")
         .password(password)
         .database(db)
-        .application_name("jobpilot");
+        .application_name("olaf");
     // Retry briefly: the server may still be finishing startup.
     let mut last = None;
     for _ in 0..12 {

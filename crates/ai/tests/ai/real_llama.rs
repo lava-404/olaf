@@ -4,21 +4,21 @@
 //! leak ungrounded content. It does NOT verify output QUALITY: a real instruct model (see docs/AI.md)
 //! must be exercised on your Mac.
 //!
-//! Requires JOBPILOT_TEST_GGUF (default /tmp/models/tiny-random.gguf). Set JOBPILOT_SKIP_LLAMA=1 to skip.
+//! Requires OLAF_TEST_GGUF (default /tmp/models/tiny-random.gguf). Set OLAF_SKIP_LLAMA=1 to skip.
 
 use crate::common::*;
-use jobpilot_ai::backend::{CompletionRequest, InferenceBackend};
-use jobpilot_ai::email::*;
-use jobpilot_ai::engine::{EngineConfig, LlamaEngine};
-use jobpilot_ai::tailor::*;
-use jobpilot_core::Error;
+use olaf_ai::backend::{CompletionRequest, InferenceBackend};
+use olaf_ai::email::*;
+use olaf_ai::engine::{EngineConfig, LlamaEngine};
+use olaf_ai::tailor::*;
+use olaf_core::Error;
 use std::path::PathBuf;
 use std::time::Duration;
 
 fn model_path() -> Option<PathBuf> {
-    if std::env::var("JOBPILOT_SKIP_LLAMA").is_ok() { eprintln!("SKIPPED real llama tests (JOBPILOT_SKIP_LLAMA)"); return None; }
-    let p = PathBuf::from(std::env::var("JOBPILOT_TEST_GGUF").unwrap_or_else(|_| "/tmp/models/tiny-random.gguf".into()));
-    assert!(p.exists(), "tiny GGUF missing at {p:?}: run `python3 scripts/make_tiny_gguf.py {p:?}` or set JOBPILOT_SKIP_LLAMA=1");
+    if std::env::var("OLAF_SKIP_LLAMA").is_ok() { eprintln!("SKIPPED real llama tests (OLAF_SKIP_LLAMA)"); return None; }
+    let p = PathBuf::from(std::env::var("OLAF_TEST_GGUF").unwrap_or_else(|_| "/tmp/models/tiny-random.gguf".into()));
+    assert!(p.exists(), "tiny GGUF missing at {p:?}: run `python3 scripts/make_tiny_gguf.py {p:?}` or set OLAF_SKIP_LLAMA=1");
     Some(p)
 }
 

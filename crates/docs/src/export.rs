@@ -1,6 +1,6 @@
 use docx_rs::{Docx, Paragraph, Run};
-use jobpilot_core::resume::{render_text, TailoredResume};
-use jobpilot_core::{Error, Result};
+use olaf_core::resume::{render_text, TailoredResume};
+use olaf_core::{Error, Result};
 use printpdf::{BuiltinFont, Mm, PdfDocument};
 use serde::Serialize;
 use std::io::{BufWriter, Cursor};

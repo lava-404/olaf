@@ -7,7 +7,7 @@
 use crate::backend::{CompletionRequest, InferenceBackend};
 use crate::models;
 use futures_util::future::BoxFuture;
-use jobpilot_core::{Error, Result};
+use olaf_core::{Error, Result};
 use llama_cpp_2::context::params::LlamaContextParams;
 use llama_cpp_2::llama_backend::LlamaBackend;
 use llama_cpp_2::llama_batch::LlamaBatch;

@@ -1,11 +1,11 @@
 [package]
-name = "jobpilot-ranking"
+name = "olaf-ranking"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [dependencies]
-jobpilot-core = { path = "../core" }
+olaf-core = { path = "../core" }
 serde.workspace = true
 serde_json.workspace = true
 chrono.workspace = true

@@ -1,4 +1,4 @@
-//! Secret storage abstraction. macOS Keychain implementation lives in `jobpilot-platform`;
+//! Secret storage abstraction. macOS Keychain implementation lives in `olaf-platform`;
 //! `FileSecretStore` (0600 file) is the fallback used on Linux/dev and in tests.
 
 use crate::{Error, Result};

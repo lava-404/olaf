@@ -1,7 +1,7 @@
 //! Heuristic resume structuring. Conservative: anything it cannot place is reported in `warnings`
 //! rather than guessed. The result is a draft for the user to review in the Profile editor.
 
-use jobpilot_core::profile::*;
+use olaf_core::profile::*;
 use once_cell::sync::Lazy;
 use regex::Regex;
 use serde::Serialize;

@@ -4,8 +4,8 @@
 //! Detail requests are made per posting (rate-limited by HttpClient) up to MAX_DETAILS per run.
 
 use crate::{html::html_to_text, infer_employment, infer_remote, parse_dt, s, BoardRef, Endpoints, FetchResult, FetchStats, HttpClient};
-use jobpilot_core::job::{AtsKind, NormalizedJob};
-use jobpilot_core::{Error, Result};
+use olaf_core::job::{AtsKind, NormalizedJob};
+use olaf_core::{Error, Result};
 use serde_json::Value;
 
 const PAGE: usize = 100;
@@ -51,8 +51,8 @@ pub fn normalize(board: &BoardRef, item: &Value, detail: Option<&Value>) -> Opti
     let location = loc.and_then(|l| s(l, "fullLocation")).or_else(|| {
         loc.map(|l| [s(l, "city"), s(l, "region"), s(l, "country").map(|c| c.to_uppercase())].into_iter().flatten().collect::<Vec<_>>().join(", ")).filter(|x| !x.is_empty())
     });
-    let remote = if loc.and_then(|l| l.get("remote")).and_then(|b| b.as_bool()) == Some(true) { jobpilot_core::job::RemoteType::Remote }
-        else if loc.and_then(|l| l.get("hybrid")).and_then(|b| b.as_bool()) == Some(true) { jobpilot_core::job::RemoteType::Hybrid }
+    let remote = if loc.and_then(|l| l.get("remote")).and_then(|b| b.as_bool()) == Some(true) { olaf_core::job::RemoteType::Remote }
+        else if loc.and_then(|l| l.get("hybrid")).and_then(|b| b.as_bool()) == Some(true) { olaf_core::job::RemoteType::Hybrid }
         else { infer_remote(location.as_deref(), None) };
     let sections = detail.and_then(|d| d.get("jobAd")).and_then(|j| j.get("sections"));
     let mut html = String::new();

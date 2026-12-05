@@ -1,4 +1,4 @@
-//! Shared domain types for JobPilot. No I/O lives here.
+//! Shared domain types for olaf. No I/O lives here.
 
 pub mod error;
 pub mod job;

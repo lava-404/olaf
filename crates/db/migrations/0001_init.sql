@@ -1,4 +1,4 @@
--- JobPilot schema v1. All personal data stays in this local database.
+-- olaf schema v1. All personal data stays in this local database.
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE app_meta (
@@ -12,7 +12,7 @@ CREATE TABLE settings (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- Canonical professional profile (single row). `data` is jobpilot_core::Profile.
+-- Canonical professional profile (single row). `data` is olaf_core::Profile.
 CREATE TABLE profile (
     id         SMALLINT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
     data       JSONB NOT NULL,
@@ -90,7 +90,7 @@ CREATE TABLE resume_versions (
     job_id          UUID REFERENCES jobs(id) ON DELETE CASCADE,
     parent_id       UUID REFERENCES resume_versions(id) ON DELETE SET NULL,
     kind            TEXT NOT NULL CHECK (kind IN ('original','tailored')),
-    content         JSONB NOT NULL,          -- jobpilot_ai::TailoredResume or Profile snapshot
+    content         JSONB NOT NULL,          -- olaf_ai::TailoredResume or Profile snapshot
     grounding       JSONB,                   -- grounding report
     model           TEXT,
     edited_by_user  BOOLEAN NOT NULL DEFAULT FALSE,

@@ -1,8 +1,8 @@
 //! Detect which ATS (and board token) a career-page URL or page HTML belongs to.
 
 use crate::{http::HttpClient, validate_token};
-use jobpilot_core::job::AtsKind;
-use jobpilot_core::Result;
+use olaf_core::job::AtsKind;
+use olaf_core::Result;
 use once_cell::sync::Lazy;
 use regex::Regex;
 

@@ -1,13 +1,13 @@
 //! UNIT tests with a SCRIPTED backend (no model involved): grounding, validation, retries, fallbacks.
 
 use crate::common::*;
-use jobpilot_ai::dna::{analyze, WritingProfile};
-use jobpilot_ai::email::*;
-use jobpilot_ai::tailor::*;
-use jobpilot_core::Error;
+use olaf_ai::dna::{analyze, WritingProfile};
+use olaf_ai::email::*;
+use olaf_ai::tailor::*;
+use olaf_core::Error;
 use serde_json::json;
 
-fn good_output(p: &jobpilot_core::profile::Profile) -> String {
+fn good_output(p: &olaf_core::profile::Profile) -> String {
     json!({
         "summary": "Fullstack developer focused on Solana and Rust backend services.",
         "skill_ids": [p.skills[0].id, p.skills[3].id],
@@ -127,7 +127,7 @@ async fn job_text_is_fenced_and_injection_is_flagged_not_obeyed() {
 
 // ------------------------------------------------------------------ email
 
-fn ctx<'a>(p: &'a jobpilot_core::profile::Profile, w: Option<&'a WritingProfile>) -> EmailContext<'a> {
+fn ctx<'a>(p: &'a olaf_core::profile::Profile, w: Option<&'a WritingProfile>) -> EmailContext<'a> {
     EmailContext { profile: p, job_title: "Backend Engineer", company: "Acme", job_description: JOB, recipient_name: Some("Sam Rivera"), recipient_role: Some("Engineering Manager"), kind: EmailKind::ColdEmail, writing: w, preset_style: "concise", resume_attached: true }
 }
 const BODY_OK: &str = "I built a Rust service on PostgreSQL during my internship at Acme Labs, which maps closely to the backend work in this role. I also designed YieldVault, a principal-protected yield program on Solana. Would you be open to a short conversation?";

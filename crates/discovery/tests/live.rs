@@ -1,10 +1,10 @@
 //! LIVE tests against real public ATS endpoints. Ignored by default (need internet and DNS for the ATS hosts).
-//!   cargo test -p jobpilot-discovery --test live -- --ignored --nocapture
+//!   cargo test -p olaf-discovery --test live -- --ignored --nocapture
 //! They assert structural invariants only (non-empty, ids unique, URLs parse), not specific jobs.
 //! NOT RUN in the Linux build sandbox (its DNS resolves only allow-listed hosts) — see docs/TESTING.md.
 
-use jobpilot_core::job::AtsKind;
-use jobpilot_discovery::{fetch_board, BoardRef, Endpoints, HttpClient};
+use olaf_core::job::AtsKind;
+use olaf_discovery::{fetch_board, BoardRef, Endpoints, HttpClient};
 use std::collections::HashSet;
 
 async fn check(kind: AtsKind, token: &str) {

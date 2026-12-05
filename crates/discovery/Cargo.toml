@@ -1,11 +1,11 @@
 [package]
-name = "jobpilot-discovery"
+name = "olaf-discovery"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [dependencies]
-jobpilot-core = { path = "../core" }
+olaf-core = { path = "../core" }
 tokio.workspace = true
 serde.workspace = true
 serde_json.workspace = true
