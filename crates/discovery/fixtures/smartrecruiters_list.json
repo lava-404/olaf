@@ -1,0 +1,5 @@
+{"offset":0,"limit":100,"totalFound":2,"content":[
+ {"id":"743999000000001","name":"Data Engineer","uuid":"u1","company":{"identifier":"AcmeCo","name":"Acme Co"},"releasedDate":"2026-10-10T08:00:00.000Z",
+  "location":{"city":"Pune","region":"MH","country":"in","remote":false,"fullLocation":"Pune, MH, India"},"department":{"label":"Data"},"typeOfEmployment":{"id":"permanent","label":"Full-time"}},
+ {"id":"743999000000002","name":"Support Specialist","company":{"identifier":"AcmeCo","name":"Acme Co"},"location":{"city":"Remote","country":"us","remote":true},"typeOfEmployment":{"label":"Part-time"}}
+]}

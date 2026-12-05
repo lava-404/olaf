@@ -1,0 +1,23 @@
+[
+  {"name": "Stripe", "ats": "greenhouse", "token": "stripe"},
+  {"name": "Airbnb", "ats": "greenhouse", "token": "airbnb"},
+  {"name": "Coinbase", "ats": "greenhouse", "token": "coinbase"},
+  {"name": "Discord", "ats": "greenhouse", "token": "discord"},
+  {"name": "Figma", "ats": "greenhouse", "token": "figma"},
+  {"name": "Datadog", "ats": "greenhouse", "token": "datadog"},
+  {"name": "Cloudflare", "ats": "greenhouse", "token": "cloudflare"},
+  {"name": "Reddit", "ats": "greenhouse", "token": "reddit"},
+  {"name": "Databricks", "ats": "greenhouse", "token": "databricks"},
+  {"name": "GitLab", "ats": "greenhouse", "token": "gitlab"},
+  {"name": "MongoDB", "ats": "greenhouse", "token": "mongodb"},
+  {"name": "Anthropic", "ats": "greenhouse", "token": "anthropic"},
+  {"name": "Spotify", "ats": "lever", "token": "spotify"},
+  {"name": "Palantir", "ats": "lever", "token": "palantir"},
+  {"name": "Plaid", "ats": "lever", "token": "plaid"},
+  {"name": "Ramp", "ats": "ashby", "token": "ramp"},
+  {"name": "Notion", "ats": "ashby", "token": "notion"},
+  {"name": "Linear", "ats": "ashby", "token": "linear"},
+  {"name": "OpenAI", "ats": "ashby", "token": "openai"},
+  {"name": "PostHog", "ats": "ashby", "token": "posthog"},
+  {"name": "SmartRecruiters", "ats": "smartrecruiters", "token": "SmartRecruiters"}
+]
