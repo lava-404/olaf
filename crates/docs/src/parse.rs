@@ -125,7 +125,7 @@ pub fn parse_resume_text(text: &str) -> (Profile, ParseReport) {
 fn parse_entries(body: &[&str], p: &mut Profile, rep: &mut ParseReport, experience: bool) {
     struct Cur { head: String, dates: Option<(String, String)>, bullets: Vec<String>, techs: Vec<String> }
     let mut cur: Option<Cur> = None;
-    let mut flush = |c: Option<Cur>, p: &mut Profile, rep: &mut ParseReport| {
+    let flush = |c: Option<Cur>, p: &mut Profile, rep: &mut ParseReport| {
         let Some(c) = c else { return };
         let bullets: Vec<Bullet> = c.bullets.into_iter().map(|t| Bullet { id: String::new(), text: t }).collect();
         if experience {
