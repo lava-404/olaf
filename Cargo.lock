@@ -1689,7 +1689,18 @@ dependencies = [
 name = "olaf-mail"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
+ "chrono",
  "olaf-core",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+ "wiremock",
 ]
 
 [[package]]
