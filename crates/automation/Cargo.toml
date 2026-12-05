@@ -6,3 +6,15 @@ license.workspace = true
 
 [dependencies]
 olaf-core = { path = "../core" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+tracing.workspace = true
+regex = "1"
+once_cell = "1"
+
+[dev-dependencies]
+tiny_http = "0.12"
+tempfile = "3"
+tokio = { workspace = true }

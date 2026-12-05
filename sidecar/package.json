@@ -1,0 +1,9 @@
+{
+  "name": "olaf-automation-sidecar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright sidecar for olaf: started on demand, speaks JSON lines over stdio.",
+  "dependencies": { "playwright-core": "1.49.1" },
+  "devDependencies": { "@sparticuz/chromium": "131.0.1" }
+}
