@@ -5,14 +5,16 @@ edition.workspace = true
 license.workspace = true
 
 [features]
-default = []
-# Enables Metal GPU offload (macOS Apple Silicon). Enabled by src-tauri on macOS.
-metal = ["llama-cpp-2/metal"]
+default = ["llama"]
+# Bundled llama.cpp runtime. Disable to use only the model-agnostic logic (tailoring, email, grounding) with another backend.
+llama = ["dep:llama-cpp-2"]
+# Metal GPU offload (macOS Apple Silicon). Enabled by the desktop app on macOS.
+metal = ["llama", "llama-cpp-2/metal"]
 
 [dependencies]
 olaf-core = { path = "../core" }
 olaf-ranking = { path = "../ranking" }
-llama-cpp-2 = "0.1"
+llama-cpp-2 = { version = "0.1", optional = true }
 tokio.workspace = true
 serde.workspace = true
 serde_json.workspace = true

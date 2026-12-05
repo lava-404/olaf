@@ -724,3 +724,48 @@ pub async fn delete_all_user_data(pool: &PgPool, include_jobs: bool) -> Result<(
     tx.commit().await.map_err(db_err)?;
     Ok(())
 }
+
+// ---------------------------------------------------------------- engine helpers
+
+/// The open (pending or approved-but-not-executed) approval of a kind for an application, if any.
+pub async fn find_open_approval(pool: &PgPool, application_id: Uuid, kind: ApprovalKind) -> Result<Option<ApprovalRow>> {
+    sqlx::query_as::<_, ApprovalRow>("SELECT * FROM approvals WHERE application_id = $1 AND kind = $2 AND status IN ('pending','approved') ORDER BY created_at DESC LIMIT 1")
+        .bind(application_id).bind(kind.as_str()).fetch_optional(pool).await.map_err(db_err)
+}
+
+/// Open send-email approvals are keyed by email id inside the payload.
+pub async fn find_open_email_approval(pool: &PgPool, email_id: Uuid) -> Result<Option<ApprovalRow>> {
+    sqlx::query_as::<_, ApprovalRow>("SELECT * FROM approvals WHERE kind = 'send_email' AND status IN ('pending','approved') AND payload->>'email_id' = $1 ORDER BY created_at DESC LIMIT 1")
+        .bind(email_id.to_string()).fetch_optional(pool).await.map_err(db_err)
+}
+
+/// Applications that were submitted `min_days` ago (or more), have no follow-up scheduled, and are not closed out.
+pub async fn applications_needing_follow_up(pool: &PgPool, min_days: i64) -> Result<Vec<ApplicationRow>> {
+    sqlx::query_as::<_, ApplicationRow>("SELECT * FROM applications WHERE status IN ('applied','interview') AND applied_at IS NOT NULL AND applied_at <= now() - make_interval(days => $1::int) AND (follow_up_at IS NULL OR follow_up_at <= now()) ORDER BY applied_at")
+        .bind(min_days as i32).fetch_all(pool).await.map_err(db_err)
+}
+
+/// Unconditional status change for statuses that do not claim a submission (interview/rejected/offer/archived/...).
+pub async fn set_status_unchecked(pool: &PgPool, id: Uuid, status: ApplicationStatus) -> Result<ApplicationRow> {
+    if status == ApplicationStatus::Applied { return Err(Error::ApprovalRequired("use the approval flow or mark_applied".into())); }
+    sqlx::query_as::<_, ApplicationRow>("UPDATE applications SET status = $2, updated_at = now() WHERE id = $1 RETURNING *").bind(id).bind(status.as_str()).fetch_one(pool).await.map_err(db_err)
+}
+
+pub async fn unread_notification_count(pool: &PgPool) -> Result<i64> {
+    sqlx::query_scalar("SELECT count(*) FROM notifications WHERE NOT read").fetch_one(pool).await.map_err(db_err)
+}
+
+/// The USER states they applied outside olaf (no automation involved). Not an external action by olaf, so no approval needed.
+pub async fn mark_applied_by_user(pool: &PgPool, id: Uuid) -> Result<ApplicationRow> {
+    sqlx::query_as::<_, ApplicationRow>("UPDATE applications SET status = 'applied', applied_at = COALESCE(applied_at, now()), notes = CASE WHEN notes = '' THEN 'Marked as applied by you.' ELSE notes || E'\\nMarked as applied by you.' END, updated_at = now() WHERE id = $1 RETURNING *")
+        .bind(id).fetch_one(pool).await.map_err(db_err)
+}
+
+pub async fn has_submitted_duplicate(pool: &PgPool, dedup_key: &str, except_application: Uuid) -> Result<bool> {
+    sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM applications WHERE dedup_key = $1 AND id <> $2 AND status IN ('applied','interview','rejected','offer'))").bind(dedup_key).bind(except_application).fetch_one(pool).await.map_err(db_err)
+}
+
+pub async fn set_original_resume(pool: &PgPool, application_id: Uuid, document_id: Uuid) -> Result<()> {
+    sqlx::query("UPDATE applications SET original_resume_id = $2 WHERE id = $1").bind(application_id).bind(document_id).execute(pool).await.map_err(db_err)?;
+    Ok(())
+}

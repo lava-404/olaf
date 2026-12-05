@@ -1707,6 +1707,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "olaf-engine"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "chrono",
+ "futures-util",
+ "hex",
+ "olaf-ai",
+ "olaf-automation",
+ "olaf-core",
+ "olaf-db",
+ "olaf-discovery",
+ "olaf-docs",
+ "olaf-mail",
+ "olaf-ranking",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "tiny_http",
+ "tokio",
+ "tracing",
+ "uuid",
+ "wiremock",
+]
+
+[[package]]
 name = "olaf-mail"
 version = "0.1.0"
 dependencies = [

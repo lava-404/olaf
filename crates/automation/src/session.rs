@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use uuid::Uuid;
 
 /// Proof that the user approved THIS submit. Can only be built from an approval in the `Approved` state.
@@ -53,16 +54,16 @@ pub struct SubmitResult { pub url: String, pub title: String, /// true only if t
 #[derive(Deserialize)]
 struct Detect { fields: Vec<FormField>, captcha: bool, login: bool, #[serde(rename = "hasSubmit")] has_submit: bool, title: String, url: String }
 
-pub struct FormSession<'a> { sidecar: &'a Sidecar, url: String }
+pub struct FormSession { sidecar: Arc<Sidecar>, url: String }
 
-impl<'a> FormSession<'a> {
+impl FormSession {
     /// Open the application URL, detect the form and autofill from the verified profile. Never submits.
     /// `answers` maps a field LABEL to the user's own answer (used for questions olaf will not answer itself).
-    pub async fn prepare(sidecar: &'a Sidecar, browser: &BrowserChoice, headless: bool, url: &str, profile: &Profile, resume_pdf: Option<&Path>, answers: &HashMap<String, String>, screenshot: Option<&Path>) -> Result<(FormSession<'a>, PrepareOutcome)> {
+    pub async fn prepare(sidecar: &Arc<Sidecar>, browser: &BrowserChoice, headless: bool, url: &str, profile: &Profile, resume_pdf: Option<&Path>, answers: &HashMap<String, String>, screenshot: Option<&Path>) -> Result<(FormSession, PrepareOutcome)> {
         sidecar.request("launch", json!({"executablePath": browser.executable, "headless": headless})).await?;
         sidecar.request("open", json!({"url": url})).await?;
         let d: Detect = serde_json::from_value(sidecar.request("detect", json!({})).await?).map_err(|e| Error::Other(format!("bad detect result: {e}")))?;
-        let session = FormSession { sidecar, url: d.url.clone() };
+        let session = FormSession { sidecar: sidecar.clone(), url: d.url.clone() };
         if d.captcha { return Ok((session, PrepareOutcome::NeedsHuman { reason: "captcha".into(), url: d.url })); }
         if d.login { return Ok((session, PrepareOutcome::NeedsHuman { reason: "login required".into(), url: d.url })); }
         if d.fields.is_empty() || !d.has_submit { return Ok((session, PrepareOutcome::Unsupported { reason: "no standard application form was found on this page".into(), url: d.url })); }

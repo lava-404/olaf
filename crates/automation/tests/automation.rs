@@ -63,7 +63,7 @@ fn chromium() -> BrowserChoice {
     assert!(p.exists(), "test Chromium missing at {p:?}: run `node sidecar/tools/get-test-chromium.mjs` (needs `npm ci` in sidecar/)");
     BrowserChoice { executable: p, managed: false, label: "test chromium".into() }
 }
-fn sidecar() -> Sidecar { Sidecar::new(SidecarConfig::new("node", concat!(env!("CARGO_MANIFEST_DIR"), "/../../sidecar/olaf-sidecar.mjs"))) }
+fn sidecar() -> Arc<Sidecar> { Arc::new(Sidecar::new(SidecarConfig::new("node", concat!(env!("CARGO_MANIFEST_DIR"), "/../../sidecar/olaf-sidecar.mjs")))) }
 
 fn profile() -> Profile {
     let mut p = Profile::default();
@@ -186,11 +186,11 @@ async fn captcha_login_and_unsupported_pages_are_handled_gracefully() {
 
 #[tokio::test]
 async fn cancel_kills_the_sidecar_and_browser_immediately() {
-    let srv = serve(); let sc = Arc::new(sidecar()); let b = chromium();
+    let srv = serve(); let sc = sidecar(); let b = chromium();
     let before = chromium_procs();
     let url = format!("{}/slow.html", srv.base);
     let sc2 = sc.clone();
-    let task = tokio::spawn(async move { FormSession::prepare(&*sc2, &b, true, &url, &profile(), None, &HashMap::new(), None).await.map(|_| ()) });
+    let task = tokio::spawn(async move { FormSession::prepare(&sc2, &b, true, &url, &profile(), None, &HashMap::new(), None).await.map(|_| ()) });
     // wait until the browser is up and the slow page request is in flight
     for _ in 0..100 { if srv.hits.lock().unwrap().iter().any(|h| h.contains("slow.html")) { break; } tokio::time::sleep(std::time::Duration::from_millis(100)).await; }
     assert!(srv.hits.lock().unwrap().iter().any(|h| h.contains("slow.html")), "browser never requested the slow page");

@@ -49,6 +49,10 @@ pub struct AppSettings {
     pub communication_style: String,
     pub preferred_model: Option<String>,
     pub browser_preference: BrowserPreference,
+    /// Max jobs per run for which resumes/emails are prepared automatically (keeps local AI use bounded).
+    pub max_prepare_per_run: u32,
+    /// Unload the AI model after this many idle minutes.
+    pub model_idle_unload_minutes: u32,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -69,6 +73,8 @@ impl Default for AppSettings {
             communication_style: "concise".into(),
             preferred_model: None,
             browser_preference: BrowserPreference::PreferInstalled,
+            max_prepare_per_run: 5,
+            model_idle_unload_minutes: 5,
         }
     }
 }
