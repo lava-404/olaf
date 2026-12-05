@@ -1,0 +1,16 @@
+target/
+node_modules/
+app/out/
+app/.next/
+.env
+*.local
+.DS_Store
+/data/
+/models/
+*.gguf
+*.dump
+*.pem
+*.key
+secrets.json
+.env*
+*.tar.gz
