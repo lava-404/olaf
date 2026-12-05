@@ -28,12 +28,13 @@ impl Engine {
     /// Start the discovery -> rank -> shortlist -> prepare workflow in the background.
     /// It NEVER submits applications or sends email; it only creates drafts and queues approvals.
     pub async fn start_job_search(self: &Arc<Self>) -> Result<Uuid> {
-        let guard = self.run_lock.try_lock().map_err(|_| Error::Conflict("a job search is already running".into()))?;
-        drop(guard);
-        let task = repo::create_task(&self.pool, "job_search").await?;
+        // Atomic Idle -> Running transition: two quick starts can never both pass.
+        if !self.run.tx.send_if_modified(|s| if *s == RunState::Idle { *s = RunState::Running; true } else { false }) {
+            return Err(Error::Conflict("a job search is already running".into()));
+        }
+        let task = match repo::create_task(&self.pool, "job_search").await { Ok(t) => t, Err(e) => { self.run.tx.send_replace(RunState::Idle); return Err(e); } };
         let me = self.clone();
         let tid = task.id;
-        self.run.tx.send_replace(RunState::Running);
         tokio::spawn(async move {
             let _lock = me.run_lock.lock().await;
             let res = me.run_job_search(tid).await;
