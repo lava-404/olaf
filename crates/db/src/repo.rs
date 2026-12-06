@@ -241,6 +241,7 @@ const JOB_SELECT: &str = "SELECT j.id, j.source, j.source_job_id, j.company_name
     FROM jobs j LEFT JOIN job_scores s ON s.job_id = j.id LEFT JOIN applications a ON a.job_id = j.id";
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
 pub struct JobQuery {
     pub search: Option<String>,
     pub min_score: Option<f64>,
@@ -383,6 +384,7 @@ pub struct ApplicationListItem {
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
 pub struct ApplicationQuery {
     pub status: Option<String>,
     pub search: Option<String>,

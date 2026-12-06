@@ -27,6 +27,8 @@ export async function pickSavePath(defaultPath: string): Promise<string | null> 
   return (await save({ defaultPath })) ?? null;
 }
 
+export const startup = () => call<{ ready: boolean; message: string; error: string | null }>("startup_status");
+
 export const api = {
   dashboard: () => call<T.Dashboard>("dashboard"),
   listJobs: (q: Record<string, unknown>) => call<{ rows: T.Job[]; total: number }>("list_jobs", { query: q }),

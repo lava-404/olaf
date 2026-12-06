@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Least privilege for the main window: IPC to app commands, file dialogs, notifications, and opening the Google sign-in URL. No filesystem or shell access from the UI.",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:allow-open", "dialog:allow-save", "notification:default", "opener:allow-open-url"]
+}

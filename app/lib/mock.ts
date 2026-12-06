@@ -18,6 +18,7 @@ const data: Record<string, unknown> = {
   list_approvals: approvals, list_emails: [], follow_ups_due: [], list_samples: [], get_writing_profile: null, list_notifications: [{ id: "n1", kind: "new_jobs", title: "9 high-relevance jobs found", body: "34 new, 6 shortlisted", route: "/shortlisted", read: false, created_at: now }],
   gmail_status: { configured: false, connected: false, email: null }, browser_status: { installed: "Google Chrome", managed: null }, db_backups: [], diagnostics: { rss_kib: 90000, version: "0.1.0", os: "preview", pg_port: 0 },
   model_catalog: [{ id: "qwen2.5-3b", name: "Qwen2.5 3B Instruct (Q4_K_M)", description: "Balanced default.", approx_size_bytes: 2254857830, approx_ram_bytes: 3758096384, installed: false, filename: "qwen.gguf", compat: { ok: true, warnings: [] } }],
+  startup_status: { ready: true, message: "ready", error: null },
   list_resume_versions: [], compare_resume: [],
 };
 export async function mockCall(cmd: string, _args: Record<string, unknown>): Promise<unknown> {

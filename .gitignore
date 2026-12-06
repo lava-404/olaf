@@ -14,3 +14,6 @@ app/.next/
 secrets.json
 .env*
 *.tar.gz
+src-tauri/binaries/node-*
+src-tauri/gen/
+src-tauri/target/
