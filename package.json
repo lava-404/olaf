@@ -1,0 +1,14 @@
+{
+  "name": "olaf",
+  "private": true,
+  "version": "0.1.0",
+  "description": "olaf: local-first AI job application agent for macOS",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev --features metal",
+    "build:app": "tauri build --features metal",
+    "build:app:lite": "tauri build --no-default-features",
+    "test:linux": "./scripts/test-linux.sh"
+  },
+  "devDependencies": { "@tauri-apps/cli": "2.1.0" }
+}
