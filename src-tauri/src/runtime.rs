@@ -11,7 +11,9 @@ pub struct ModelRuntime { engine: Arc<olaf_ai::engine::LlamaEngine>, dir: PathBu
 #[cfg(not(feature = "llama"))]
 pub struct ModelRuntime { dir: PathBuf }
 
+#[cfg(not(feature = "llama"))]
 struct NoModel;
+#[cfg(not(feature = "llama"))]
 impl InferenceBackend for NoModel {
     fn complete(&self, _r: CompletionRequest) -> BoxFuture<'_, Result<String>> { Box::pin(async { Err(Error::NoModel) }) }
     fn model_label(&self) -> String { "none".into() }

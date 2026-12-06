@@ -771,3 +771,7 @@ pub async fn set_original_resume(pool: &PgPool, application_id: Uuid, document_i
     sqlx::query("UPDATE applications SET original_resume_id = $2 WHERE id = $1").bind(application_id).bind(document_id).execute(pool).await.map_err(db_err)?;
     Ok(())
 }
+
+pub async fn database_size(pool: &PgPool) -> Result<i64> {
+    sqlx::query_scalar("SELECT pg_database_size(current_database())").fetch_one(pool).await.map_err(db_err)
+}
