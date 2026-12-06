@@ -1,0 +1,16 @@
+export type Job = { id: string; source: string; company_name: string; title: string; location: string | null; remote_type: string; employment_type: string; description_text: string; job_url: string; apply_url: string; published_at: string | null; discovered_at: string; score: number | null; breakdown: Breakdown | null; application_status: string | null };
+export type Component = { name: string; weight: number; fraction: number; points: number; detail: string; matched: string[]; missing: string[] };
+export type Breakdown = { total: number; components: Component[]; excluded: string[]; summary: string };
+export type Application = { id: string; job_id: string; status: string; match_score: number | null; tailored_resume_id: string | null; cold_email_id: string | null; form_state: string; applied_at: string | null; follow_up_at: string | null; notes: string };
+export type AppItem = { application: Application; company_name: string; title: string; job_url: string; source: string; discovered_at: string; published_at: string | null };
+export type Approval = { id: string; kind: string; application_id: string | null; job_id: string | null; title: string; payload: any; status: string; result: any; created_at: string };
+export type Task = { id: string; kind: string; status: string; progress: number; message: string | null; started_at: string };
+export type Stats = { total_jobs: number; new_last_7d: number; high_match: number; by_status: [string, number][]; pending_approvals: number; follow_ups_due: number; companies: number };
+export type Dashboard = { stats: Stats; run_state: string; tasks: Task[]; unread: number; models_installed: number; model_loaded: string | null; last_summary: any | null; has_profile: boolean };
+export type Company = { id: string; name: string; ats: string; board_token: string; curated: boolean; enabled: boolean; last_fetched_at: string | null; last_error: string | null };
+export type Prefs = { titles: string[]; skills: string[]; experience_level: string | null; employment_types: string[]; remote_types: string[]; locations: string[]; min_salary: number | null; excluded_companies: string[]; industries: string[]; max_job_age_days: number | null; shortlist_threshold: number };
+export type Settings = { auto_start_discovery: boolean; discovery_interval_minutes: number; notifications_enabled: boolean; writing_dna_enabled: boolean; communication_style: string; preferred_model: string | null; browser_preference: string; max_prepare_per_run: number; model_idle_unload_minutes: number };
+export type Email = { id: string; job_id: string | null; kind: string; to_addr: string | null; subject: string; body: string; attach_resume_id: string | null; status: string; sent_at: string | null; error: string | null; model: string | null };
+export type ModelInfo = { id: string; name: string; description: string; approx_size_bytes: number; approx_ram_bytes: number; installed: boolean; filename: string; compat: { ok: boolean; warnings: string[] } };
+export type Notification = { id: string; kind: string; title: string; body: string; route: string; read: boolean; created_at: string };
+export type Profile = any;
