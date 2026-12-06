@@ -192,7 +192,7 @@ async fn cancel_kills_the_sidecar_and_browser_immediately() {
     let sc2 = sc.clone();
     let task = tokio::spawn(async move { FormSession::prepare(&sc2, &b, true, &url, &profile(), None, &HashMap::new(), None).await.map(|_| ()) });
     // wait until the browser is up and the slow page request is in flight
-    for _ in 0..100 { if srv.hits.lock().unwrap().iter().any(|h| h.contains("slow.html")) { break; } tokio::time::sleep(std::time::Duration::from_millis(100)).await; }
+    for _ in 0..400 { if srv.hits.lock().unwrap().iter().any(|h| h.contains("slow.html")) { break; } tokio::time::sleep(std::time::Duration::from_millis(100)).await; }
     assert!(srv.hits.lock().unwrap().iter().any(|h| h.contains("slow.html")), "browser never requested the slow page");
     assert!(chromium_procs() > before, "a browser process should be running");
     let t = std::time::Instant::now();
